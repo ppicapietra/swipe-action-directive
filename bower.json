@@ -1,0 +1,49 @@
+{
+  "name": "swipe-action-directive",
+  "version": "1.0.0",
+  "description": "A sample AngularJS directive package for Bower distribution",
+  "main": [
+    "dist/swipe-action-directive.js",
+    "dist/swipe-action-directive.min.js",
+    "dist/swipe-action-directive.css",
+    "dist/swipe-action-directive.min.css",
+    "templates/swipe-action.html"
+  ],
+  "keywords": [
+    "angularjs",
+    "directive",
+    "component",
+    "ui"
+  ],
+  "authors": [
+    "Pablo Picapietra <ppicapietra@gmail.com>"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/ppicapietra/swipe-action-directive",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ppicapietra/swipe-action-directive.git"
+  },
+  "dependencies": {
+    "angular": ">=1.2.0"
+  },
+  "devDependencies": {
+    "angular-mocks": ">=1.2.0"
+  },
+  "ignore": [
+    "**/.*",
+    "node_modules",
+    "bower_components",
+    "src",
+    "demo",
+    "package.json",
+    "gulpfile.js",
+    "Gruntfile.js",
+    "*.md",
+    "test",
+    "tests"
+  ],
+  "moduleType": [
+    "globals"
+  ]
+}

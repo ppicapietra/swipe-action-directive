@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="demoApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swipe Action Directive Demo</title>
+    <link rel="stylesheet" href="../dist/swipe-action-directive.css">
+    <link rel="stylesheet" href="demo.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="../dist/swipe-action-directive.js"></script>
+    <script src="demo.js"></script>
+</head>
+<body>
+    <div class="container" ng-controller="DemoController">
+        <header>
+            <h1>Swipe Action Directive Demo</h1>
+            <p>A simple "swipe to confirm" directive for AngularJS</p>
+        </header>
+
+        <main>
+            <section class="demo-section">
+                <h2>Basic Usage</h2>
+                <p>Default swipe action with English text:</p>
+                <swipe-action on-confirm="onBasicConfirm()"></swipe-action>
+                <div class="result" ng-if="basicConfirmed">
+                    ✅ Basic confirmation successful!
+                </div>
+            </section>
+
+            <section class="demo-section">
+                <h2>Custom Action Text</h2>
+                <p>Swipe action with custom text:</p>
+                <swipe-action 
+                    action-text="Swipe to delete" 
+                    on-confirm="onDeleteConfirm()">
+                </swipe-action>
+                <div class="result" ng-if="deleteConfirmed">
+                    🗑️ Delete action confirmed!
+                </div>
+            </section>
+
+            <section class="demo-section">
+                <h2>Multiple Actions</h2>
+                <p>Try different actions:</p>
+                
+                <div class="action-group">
+                    <swipe-action 
+                        action-text="Swipe to save" 
+                        on-confirm="onSaveConfirm()">
+                    </swipe-action>
+                    <div class="result" ng-if="saveConfirmed">💾 Saved successfully!</div>
+                </div>
+
+                <div class="action-group">
+                    <swipe-action 
+                        action-text="Swipe to send" 
+                        on-confirm="onSendConfirm()">
+                    </swipe-action>
+                    <div class="result" ng-if="sendConfirmed">📤 Message sent!</div>
+                </div>
+
+                <div class="action-group">
+                    <swipe-action 
+                        action-text="Swipe to purchase" 
+                        on-confirm="onPurchaseConfirm()">
+                    </swipe-action>
+                    <div class="result" ng-if="purchaseConfirmed">🛒 Purchase completed!</div>
+                </div>
+            </section>
+
+            <section class="demo-section">
+                <h2>Disabled State</h2>
+                <p>Disabled swipe action (try to swipe):</p>
+                <swipe-action 
+                    action-text="This is disabled" 
+                    disabled="true"
+                    on-confirm="onDisabledConfirm()">
+                </swipe-action>
+                <div class="result" ng-if="disabledConfirmed">
+                    This should not appear!
+                </div>
+            </section>
+
+            <section class="demo-section">
+                <h2>Reset All</h2>
+                <button class="reset-btn" ng-click="resetAll()">Reset All Confirmations</button>
+            </section>
+
+            <section class="demo-section">
+                <h2>Usage Instructions</h2>
+                <div class="instructions">
+                    <h3>How to use:</h3>
+                    <ol>
+                        <li>Click and drag the handle from left to right</li>
+                        <li>Release when you reach the end to confirm the action</li>
+                        <li>The handle will snap back if you don't drag far enough</li>
+                        <li>Once confirmed, the handle locks in place</li>
+                    </ol>
+                    
+                    <h3>Attributes:</h3>
+                    <ul>
+                        <li><code>action-text</code>: Custom text to display (optional)</li>
+                        <li><code>on-confirm</code>: Callback function to execute on confirmation</li>
+                        <li><code>disabled</code>: Disable the swipe action (optional)</li>
+                    </ul>
+
+                    <h3>Integration:</h3>
+                    <pre><code>&lt;!-- Include CSS --&gt;
+&lt;link rel="stylesheet" href="bower_components/swipe-action-directive/dist/swipe-action-directive.css"&gt;
+
+&lt;!-- Include JavaScript --&gt;
+&lt;script src="bower_components/swipe-action-directive/dist/swipe-action-directive.js"&gt;&lt;/script&gt;
+
+&lt;!-- Add module to your app --&gt;
+angular.module('myApp', ['ppicamodules']);
+
+&lt;!-- Use the directive --&gt;
+&lt;swipe-action 
+    action-text="Swipe to confirm" 
+    on-confirm="onConfirm()"&gt;
+&lt;/swipe-action&gt;</code></pre>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Built with AngularJS and the Swipe Action Directive</p>
+        </footer>
+    </div>
+</body>
+</html>
